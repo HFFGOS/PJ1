@@ -1,0 +1,29 @@
+{
+  "name": "PATRICK — 3D Concert Piano",
+  "short_name": "PATRICK",
+  "description": "A private 3D concert piano for the browser with 48 kHz lossless audio, realistic hands, 4K export, and local MIDI playback.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050403",
+  "theme_color": "#080909",
+  "icons": [
+    {
+      "src": "mark.svg?v=8",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

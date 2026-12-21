@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#080909" />
+    <title>PATRICK — 3D Concert Piano</title>
+    <meta
+      name="description"
+      content="PATRICK — a private 3D concert piano for the browser with photorealistic rendering, automated fingering, and 4K video export."
+    />
+    <meta
+      name="keywords"
+      content="3D piano MIDI player, browser piano player, virtual upright piano, PATRICK, classical piano MIDI library, piano fingering visualizer, WebMCP, MCP server"
+    />
+    <meta name="author" content="PATRICK" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="is-agentic-site-type" content="app" />
+    <link rel="manifest" href="/PJ1/piano/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/PJ1/piano/mark.svg?v=8" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/PJ1/piano/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/PJ1/piano/stage/upright/treble.webp?v=18"
+      as="image"
+      fetchpriority="high"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/PJ1/piano/stage/upright/treble-open.webp?v=18"
+      as="image"
+      crossorigin="anonymous"
+    />
+    <link rel="preload" href="/PJ1/piano/stage/upright/piano.dat?v=8" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/PJ1/piano/stage/hand.dat?v=8" as="fetch" crossorigin="anonymous" />
+    <style>html,body{background:#050403;margin:0}</style>
+    <script type="module" crossorigin src="/PJ1/piano/assets/index-Cb5xdphZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/PJ1/piano/assets/three-core-o5SjQ_xL.js">
+    <link rel="modulepreload" crossorigin href="/PJ1/piano/assets/three-renderer-D3xdABJN.js">
+    <link rel="stylesheet" crossorigin href="/PJ1/piano/assets/index-CGLykZk-.css">
+  </head>
+  <body>
+    <main id="player" class="pending boot">
+      <div id="screen">
+        <canvas
+          id="scene"
+          role="img"
+          width="1280"
+          height="720"
+          aria-label="A pianist plays an upright piano with the front panel removed"
+        ></canvas>
+      </div>
+
+      <article class="sr-only" aria-label="About PATRICK">
+        <h1>PATRICK — 3D Concert Piano</h1>
+        <p>
+          PATRICK is a private edition of OpenPiano, a browser-based 3D concert piano MIDI player.
+          Drop any Standard MIDI File (format 0 or 1) into the window or pick from 332 built-in
+          classical piano works to watch and hear a realistic performance on an open-front upright
+          piano. Every key, wippen, felt hammer, wrist, and finger moves in lockstep with the audio
+          clock.
+        </p>
+
+        <h2>Key Capabilities</h2>
+        <ul>
+          <li>
+            <strong>Photorealistic open-front upright piano:</strong> Six studio-lit camera angles
+            (Treble, Bass, Key level, Action, Overhead, and First person) plus an Auto camera
+            director that cuts with the phrasing, pitch range, and rests of the music.
+          </li>
+          <li>
+            <strong>Biomechanical hand fingering and animation:</strong> A dynamic-programming
+            fingering engine assigns natural left-hand and right-hand fingers across wide chords,
+            arpeggios, scales, and crossovers, driving collision-free 3D hand and arm inverse
+            kinematics.
+          </li>
+          <li>
+            <strong>48 kHz lossless studio piano sound:</strong> Powered by Accurate-Salamander
+            Grand Piano V6.3 (550 lossless 16-bit stereo FLAC samples across 16 velocity layers,
+            per-key tuning, sympathetic damper release resonance, and authentic pedal and key
+            mechanics).
+          </li>
+          <li>
+            <strong>332 classical piano pieces included:</strong> Works by Bach, Beethoven, Brahms,
+            Chopin, Debussy, Haydn, Liszt, Mendelssohn, Mozart, Rachmaninoff, Schubert, Schumann,
+            Tchaikovsky, and more — instant search by composer or title.
+          </li>
+          <li>
+            <strong>100% local MIDI playback and 4K video export:</strong> MIDI files never leave
+            your device. Render 720p, 1080p, or 4K MP4/WebM videos at 24, 30, or 60 fps with shutter
+            motion blur directly in your browser using WebCodecs.
+          </li>
+          <li>
+            <strong>AI agent control via WebMCP and MCP:</strong> Eight structured tools
+            (<code>play_notes</code>, <code>play_chord</code>, <code>play_music</code>,
+            <code>find_pieces</code>, <code>play_piece</code>, <code>control_playback</code>,
+            <code>configure_player</code>, and <code>get_player_state</code>) let browser agents and
+            external MCP clients compose and perform live using note lists, chord symbols, ABC
+            notation, or MIDI.
+          </li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <h3>Do my MIDI files get uploaded to a server?</h3>
+        <p>
+          No. OpenPiano parses MIDI files, plans hand fingerings, synthesizes 48 kHz Web Audio, and
+          renders 4K video exports completely locally on your device.
+        </p>
+        <h3>How do AI agents control OpenPiano?</h3>
+        <p>
+          In-browser agents discover all eight tools automatically through WebMCP
+          (<code>document.modelContext</code>) or <code>window.openPiano</code>. External desktop
+          and CLI agents connect over the Model Context Protocol (MCP) using stdio or Streamable
+          HTTP.
+        </p>
+
+        <h2>Documentation and Site Links</h2>
+        <nav aria-label="OpenPiano documentation and trust pages">
+          <ul>
+            <li><a href="https://openpiano.net/about" tabindex="-1">About OpenPiano</a></li>
+            <li>
+              <a href="https://openpiano.net/docs" tabindex="-1"
+                >OpenPiano API, WebMCP &amp; MCP Documentation</a
+              >
+            </li>
+            <li>
+              <a href="https://openpiano.net/openapi.json" tabindex="-1"
+                >OpenAPI 3.1 Specification</a
+              >
+            </li>
+            <li>
+              <a href="https://openpiano.net/.well-known/mcp.json" tabindex="-1"
+                >MCP Server Manifest</a
+              >
+            </li>
+            <li>
+              <a href="https://openpiano.net/contact" tabindex="-1">Contact &amp; Attribution</a>
+            </li>
+            <li>
+              <a href="https://openpiano.net/privacy" tabindex="-1"
+                >Privacy Policy &amp; Local-First Guarantee</a
+              >
+            </li>
+            <li>
+              <a href="https://openpiano.net/llms.txt" tabindex="-1"
+                >LLMs &amp; AI Agent Instructions (llms.txt)</a
+              >
+            </li>
+            <li>
+              <a href="https://openpiano.net/index.md" tabindex="-1"
+                >Markdown Version of This Page</a
+              >
+            </li>
+            <li>
+              <a href="https://github.com/qiao/openpiano" tabindex="-1">OpenPiano on GitHub</a>
+            </li>
+          </ul>
+        </nav>
+      </article>
+
+      <header class="chrome">
+        <div class="identity">
+          <svg
+            class="mark"
+            viewBox="0 0 480 240"
+            shape-rendering="geometricPrecision"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="mark-ptk" x1=".13" x2=".85" y2="1">
+                <stop stop-color="#fff2d5" />
+                <stop offset=".28" stop-color="#e9c58d" />
+                <stop offset=".57" stop-color="#c49b66" />
+                <stop offset=".83" stop-color="#e8c38b" />
+                <stop offset="1" stop-color="#fff0d0" />
+              </linearGradient>
+            </defs>
+            <g id="mark-ptk-shape">
+              <text
+                x="240"
+                y="190"
+                text-anchor="middle"
+                font-family="Newsreader, 'Iowan Old Style', Georgia, serif"
+                font-size="200"
+                font-style="italic"
+                font-weight="500"
+                letter-spacing="-6"
+                fill="url(#mark-ptk)"
+              >PTK</text>
+              <path
+                fill="url(#mark-ptk)"
+                d="M18 196c108 27 262 29 444-7-126 44-300 47-444 7Z"
+              />
+            </g>
+          </svg>
+          PATRICK
+        </div>
+        <div class="files">
+          <a
+            class="pill icon-pill back-home"
+            id="backHome"
+            href="../index.html"
+            aria-label="Back to Patrick"
+            title="Back to Patrick"
+          >
+            <i data-lucide="arrow-left"></i>
+          </a>
+          <input type="file" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" id="file" hidden />
+          <button
+            class="pill agent-reenter"
+            id="enterAgent"
+            aria-label="Enter Agent mode"
+            title="Return to Agent mode"
+            hidden
+          >
+            <span class="agent-dot" aria-hidden="true"></span><span>Agent</span>
+          </button>
+          <button class="pill" id="open" aria-label="Open MIDI" title="Open a MIDI file">
+            <i data-lucide="upload"></i><span>Open MIDI</span>
+          </button>
+          <button
+            class="pill"
+            id="export"
+            aria-label="Export video"
+            title="Export video"
+            disabled
+            hidden
+          >
+            <i data-lucide="clapperboard"></i><span>Export video</span>
+          </button>
+          <span class="header-sep" aria-hidden="true"></span>
+          <button class="pill" id="about" aria-label="About" title="About PATRICK">
+            <i data-lucide="info"></i><span>About</span>
+          </button>
+          <a
+            class="pill icon-pill"
+            id="github"
+            href="https://github.com/qiao/openpiano"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub repository"
+            title="View on GitHub"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2C6.48 2 2 6.58 2 12.24c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"
+              />
+            </svg>
+          </a>
+        </div>
+        <div class="agent-bar" id="agentBar" hidden>
+          <span class="agent-badge" role="status" aria-live="polite">
+            <span class="agent-dot" aria-hidden="true"></span>
+            <span id="agentLabel">Agent mode</span>
+          </span>
+          <button
+            class="pill agent-toggle"
+            id="exitAgent"
+            aria-label="Switch to manual mode"
+            title="Switch to manual player controls"
+          >
+            <span>Manual</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="transport chrome">
+        <div class="timeline">
+          <time id="elapsed">0:00</time>
+          <div class="track">
+            <span id="played"></span>
+            <input
+              id="seek"
+              type="range"
+              aria-label="Seek"
+              min="0"
+              max="100"
+              value="0"
+              step="0.001"
+            />
+            <output id="hoverTime" hidden></output>
+          </div>
+          <time id="total">0:00</time>
+        </div>
+        <div class="controls">
+          <div class="deck">
+            <div class="playback">
+              <button id="previous" aria-label="Previous piece" title="Previous piece (P)">
+                <i data-lucide="skip-back"></i>
+              </button>
+              <button id="play" aria-label="Play" title="Play (Space)" disabled>
+                <i data-lucide="play"></i><i data-lucide="pause"></i>
+              </button>
+              <button id="next" aria-label="Next piece" title="Next piece (N)">
+                <i data-lucide="skip-forward"></i>
+              </button>
+            </div>
+            <div class="select chooser">
+              <button
+                class="piece"
+                id="score"
+                aria-controls="library"
+                aria-expanded="false"
+                title="Choose a piece (L)"
+              >
+                <span class="name"
+                  ><span id="title"></span><i data-lucide="chevrons-up-down"></i
+                ></span>
+                <span id="composer" hidden></span>
+              </button>
+              <div class="pop up" id="library" role="group" aria-label="Pieces" hidden>
+                <label class="find">
+                  <i data-lucide="search"></i>
+                  <input
+                    id="find"
+                    type="search"
+                    placeholder="Find a composer or a piece"
+                    aria-label="Find a composer or a piece"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <span id="count" aria-live="polite"></span>
+                </label>
+                <div id="pieces"></div>
+                <p id="none" role="status" aria-live="polite" hidden>No piece matches.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tools">
+            <div class="tool-group tool-audio">
+              <div class="sound">
+                <button id="mute" aria-label="Mute" title="Mute (M)">
+                  <i data-lucide="volume-2"></i><i data-lucide="volume-x"></i>
+                </button>
+                <input
+                  id="volume"
+                  aria-label="Volume"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value="0.85"
+                />
+              </div>
+              <div class="select speed-select">
+                <button class="chip" id="speed" aria-controls="speeds" aria-expanded="false">
+                  <span id="rateName">1×</span>
+                </button>
+                <div class="pop up" id="speeds" role="group" aria-labelledby="rateTitle" hidden>
+                  <h3 id="rateTitle">Speed</h3>
+                  <div
+                    id="rates"
+                    class="segments"
+                    role="radiogroup"
+                    aria-labelledby="rateTitle"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <div class="tool-group tool-stage">
+              <div class="select">
+                <button class="chip" id="camera" aria-controls="cameras" aria-expanded="false">
+                  <i data-lucide="video"></i><span id="angleName">Auto</span>
+                </button>
+                <div class="pop up" id="cameras" role="group" aria-labelledby="angleTitle" hidden>
+                  <h3 id="angleTitle">Camera</h3>
+                  <div id="angles" role="radiogroup" aria-labelledby="angleTitle"></div>
+                </div>
+              </div>
+              <button id="hands" aria-label="Hands" aria-pressed="true">
+                <i data-lucide="hand"></i>
+              </button>
+            </div>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <div class="tool-group tool-view">
+              <button class="chip" id="frame" aria-pressed="false">Cinematic</button>
+              <button id="full" aria-label="Full screen" title="Full screen (F)">
+                <i data-lucide="maximize"></i><i data-lucide="minimize"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="drop" hidden>
+        <i data-lucide="file-music"></i>
+        <h2>Drop your MIDI file</h2>
+        <p>The file stays on this device.</p>
+      </div>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <div id="busy" role="status">
+        <span class="meter"></span><span id="status">Preparing the piano</span>
+      </div>
+      <dialog id="details" aria-labelledby="aboutTitle">
+        <button aria-label="Close" class="close" data-close><i data-lucide="x"></i></button>
+        <div class="about-brand">
+          <svg
+            class="mark"
+            viewBox="0 0 480 240"
+            shape-rendering="geometricPrecision"
+            aria-hidden="true"
+          >
+            <use href="#mark-ptk-shape" />
+          </svg>
+          <h2 id="aboutTitle">PATRICK</h2>
+        </div>
+        <p class="about-lead">
+          A private 3D concert upright piano for the browser, built on
+          <a href="https://github.com/qiao/openpiano" target="_blank" rel="noopener">OpenPiano</a>.
+          Drop any MIDI file, explore 332 classical works, or let an AI agent play live over WebMCP
+          and MCP.
+        </p>
+        <dl class="about-specs">
+          <div>
+            <dt>Sound</dt>
+            <dd>48 kHz lossless Salamander Grand</dd>
+          </div>
+          <div>
+            <dt>Motion</dt>
+            <dd>Biomechanical fingering &amp; 88-key action</dd>
+          </div>
+          <div>
+            <dt>Privacy</dt>
+            <dd>100% local MIDI, zero uploads</dd>
+          </div>
+          <div>
+            <dt>Agents</dt>
+            <dd>WebMCP &amp; Model Context Protocol</dd>
+          </div>
+        </dl>
+        <section class="about-score" aria-labelledby="detailTitle">
+          <span class="about-eyebrow">Current score</span>
+          <h3 id="detailTitle">Score</h3>
+          <p id="caption"></p>
+          <p id="credit" hidden></p>
+          <div id="permalink" hidden></div>
+          <p id="warnings" hidden></p>
+        </section>
+        <section class="about-mcp" aria-labelledby="mcpTitle">
+          <div class="about-mcp-head">
+            <span class="about-eyebrow" id="mcpTitle">Connect an AI agent (MCP)</span>
+            <a href="https://openpiano.net/docs" target="_blank" rel="noopener">Full guide</a>
+          </div>
+          <p class="about-mcp-desc">
+            Add <code>npx -y openpiano</code> to Claude Desktop, Claude Code, Cursor, or any MCP
+            client, then open <a href="?mcp=1"><code>?mcp=1</code></a> (or run
+            <code>npx -y openpiano app</code>) to bridge this piano.
+          </p>
+          <div class="about-mcp-code">
+            <pre><code id="mcpSnippet">{
+  "mcpServers": {
+    "openpiano": {
+      "command": "npx",
+      "args": ["-y", "openpiano"]
+    }
+  }
+}</code></pre>
+            <button type="button" class="copy-link" id="copyMcp" aria-label="Copy MCP config">
+              Copy
+            </button>
+          </div>
+        </section>
+        <div class="buttons">
+          <button class="secondary" data-open>Open MIDI</button>
+        </div>
+        <footer>
+          <a href="https://openpiano.net/about" target="_blank" rel="noopener">Overview</a
+          ><a href="https://openpiano.net/docs" target="_blank" rel="noopener">Docs &amp; MCP</a
+          ><a href="https://openpiano.net/privacy" target="_blank" rel="noopener">Privacy</a
+          ><a href="https://openpiano.net/contact" target="_blank" rel="noopener">Contact</a
+          ><a href="music/credits.txt" target="_blank" rel="noopener">Music credits</a
+          ><a href="stage/credits.txt" target="_blank" rel="noopener">Model credits</a
+          ><a href="https://github.com/qiao/openpiano" target="_blank" rel="noopener"
+            >OpenPiano (MIT)</a
+          >
+        </footer>
+      </dialog>
+
+      <dialog id="movie" aria-labelledby="exportTitle">
+        <button class="close" data-close aria-label="Close"><i data-lucide="x"></i></button>
+        <h2 id="exportTitle">Export video</h2>
+        <p id="exportCaption"></p>
+        <form id="options">
+          <label
+            >Resolution<select id="resolution">
+              <option value="1280">720p</option>
+              <option value="1920" selected>1080p</option>
+              <option value="3840">4K</option>
+            </select></label
+          >
+          <label
+            >Frame rate<select id="fps">
+              <option value="24">24 fps</option>
+              <option value="30" selected>30 fps</option>
+              <option value="60">60 fps</option>
+            </select></label
+          >
+          <label
+            >Range<select id="interval">
+              <option value="full">Entire piece</option>
+              <option value="clip">10 seconds from here</option>
+              <option value="end">From here to the end</option>
+            </select></label
+          >
+          <p id="exportHint">Your browser creates the video on this device. Leave the tab open.</p>
+          <div class="buttons">
+            <button type="button" class="secondary" data-close>Cancel</button>
+            <button class="primary" type="submit">
+              <i data-lucide="clapperboard"></i>Render video
+            </button>
+          </div>
+        </form>
+        <div id="encoding" hidden>
+          <progress id="progress" value="0" max="1"></progress>
+          <p id="percent" role="status"></p>
+          <div class="buttons">
+            <button id="cancel" class="secondary">Cancel</button>
+            <a id="save" class="primary" download hidden>Save video</a>
+          </div>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>

@@ -1011,6 +1011,25 @@ body.chill-mode #nav, body.chill-mode main, body.chill-mode #scene-stack, body.c
     pointer-events: auto; /* 播放动画时阻挡点击 */
 }
 </style>
+<style>
+/* Entering the piano: a short depth pull instead of a hard page cut. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) {
+    animation: 560ms cubic-bezier(0.22, 1, 0.36, 1) both patrick-page-out;
+}
+::view-transition-new(root) {
+    animation: 680ms cubic-bezier(0.22, 1, 0.36, 1) both patrick-page-in;
+}
+@keyframes patrick-page-out {
+    to { opacity: 0; transform: scale(0.988); }
+}
+@keyframes patrick-page-in {
+    from { opacity: 0; transform: scale(1.012); }
+}
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.01ms; }
+}
+</style>
 </head>
 <body>
 
@@ -1153,6 +1172,7 @@ body.chill-mode #nav, body.chill-mode main, body.chill-mode #scene-stack, body.c
             <a href="#uses" class="pill-item">Tomes</a>
             <!-- 👇 全部塞进 pill-menu 里，去掉了所有乱七八糟的 inline style -->
             <div class="pill-item" id="btn-open-music">🎵 Music</div>
+            <a href="piano/index.html" class="pill-item" id="nav-piano">Piano</a>
             <button class="pill-item" id="enter-immersive-btn">🪐 听觉模式</button>
             <button class="pill-item" id="btn-chill-mode">☕ Chill</button>
             <button class="pill-item" id="btn-planet-mode">🪐 星球</button>
@@ -5154,6 +5174,62 @@ UltraFireworks.play(() => {
         startTime = 0;
         rafId = requestAnimationFrame(render);
     });
+})();
+</script>
+<script>
+/* Warm the PATRICK piano so the first click lands without a white screen. */
+(function () {
+    const link = document.getElementById('nav-piano');
+    if (!link) return;
+    const base = new URL('piano/index.html', location.href).href;
+    const added = new Set();
+    let htmlPromise;
+    function add(rel, href, as) {
+        if (!href) return;
+        const url = new URL(href, base).href;
+        if (added.has(url)) return;
+        added.add(url);
+        const el = document.createElement('link');
+        el.rel = rel;
+        el.href = url;
+        if (as) el.as = as;
+        document.head.appendChild(el);
+    }
+    function readHtml() {
+        if (!htmlPromise) {
+            htmlPromise = fetch(base, { cache: 'no-cache' })
+                .then((res) => (res.ok ? res.text() : Promise.reject(new Error(String(res.status)))))
+                .then((html) => new DOMParser().parseFromString(html, 'text/html'));
+        }
+        return htmlPromise;
+    }
+    async function warm(heavy) {
+        try {
+            add('prefetch', base);
+            const doc = await readHtml();
+            doc.querySelectorAll('link[rel="stylesheet"][href], script[src]').forEach((el) => {
+                const href = el.getAttribute('href') || el.getAttribute('src');
+                add('prefetch', href, el.tagName === 'SCRIPT' ? 'script' : undefined);
+            });
+            if (!heavy) return;
+            doc.querySelectorAll('link[rel="preload"][href], link[rel="stylesheet"][href]').forEach((el) => {
+                add('prefetch', el.getAttribute('href'), el.getAttribute('as') || undefined);
+            });
+            for (const [file, as] of [
+                ['stage/upright/treble.webp?v=18', 'image'],
+                ['stage/upright/treble-open.webp?v=18', 'image'],
+                ['stage/upright/piano.dat?v=8', undefined],
+                ['stage/hand.dat?v=8', undefined],
+            ]) add('prefetch', file, as);
+        } catch (err) {
+            /* The page still works without the warm-up. */
+        }
+    }
+    for (const ev of ['pointerenter', 'focus', 'pointerdown', 'touchstart']) {
+        link.addEventListener(ev, () => warm(true), { passive: true });
+    }
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1800));
+    idle(() => warm(false), { timeout: 4500 });
 })();
 </script>
 </body>
