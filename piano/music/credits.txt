@@ -50,3 +50,7 @@ https://archive.org/details/SalamanderGrandPianoV3
 If exporting a built-in classical piece, also include:
 MIDI sequence by Bernd Krueger (http://www.piano-midi.de),
 CC BY-SA 3.0 DE, https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+Genshin Impact entries (user-provided MIDI)
+Radiant Dreams, Dance of Sabzeruz, Song to the Mirrored Moon
+Original music © HOYO-MiX / miHoYo. MIDI files supplied by the site owner.
