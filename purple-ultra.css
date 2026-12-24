@@ -119,14 +119,14 @@ body.purple-ultra #hero::before {
     content: "";
     position: absolute;
     top: -12vh;
-    bottom: -10vh;
+    bottom: -22vh;
     left: 50%;
     width: 100vw;
     transform: translateX(-50%);
     z-index: -1;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 45%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 45%, transparent 100%);
     background:
         radial-gradient(ellipse at 15% 48%, rgba(49, 28, 132, .14), transparent 45%),
         linear-gradient(90deg, rgba(5, 2, 25, .5) 0%, rgba(5, 2, 25, .27) 29%, rgba(5, 2, 25, .05) 57%, transparent 79%),
