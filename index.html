@@ -16,18 +16,18 @@
 <meta name="theme-color" content="#0d0830">
 <meta name="description" content="一个学生的数字世界。代码 · 游戏 · 热爱。">
 
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="assets/vendor/purify.min.js"></script>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script src="assets/vendor/marked.min.js"></script>
 
 <script type="importmap">
 {
     "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-        "vgpu": "https://esm.sh/vgpu@0.3.1"
+        "three": "./assets/vendor/three/build/three.module.js",
+        "three/addons/": "./assets/vendor/three/jsm/",
+        "vgpu": "./assets/vendor/vgpu.js"
     }
 }
 </script>
@@ -1150,7 +1150,7 @@ body.chill-mode #nav, body.chill-mode main, body.chill-mode #scene-stack, body.c
 
 <div id="scene-stack" aria-hidden="true">
     <div class="day-plate" id="day-plate">
-        <video id="pond-video" muted loop playsinline preload="auto" crossorigin="anonymous" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261104_160514_d8369d6e-d8ba-4532-9751-b32e0c8aaf75.mp4"></video>
+        <video id="pond-video" muted loop playsinline preload="auto" crossorigin="anonymous" src="assets/pond.mp4"></video>
         <canvas id="pondfx"></canvas>
     </div>
     <div class="violet-layer" id="violet-layer"></div>
@@ -1817,8 +1817,8 @@ const StellariumMap = {
         resizeObserver.observe(this.container);
         try {
             const [starsRes, linesRes] = await Promise.all([
-                fetch('https://cdn.jsdelivr.net/npm/d3-celestial@0.7.16/data/stars.6.json'),
-                fetch('https://cdn.jsdelivr.net/npm/d3-celestial@0.7.16/data/constellations.lines.json')
+                fetch('assets/vendor/star/stars.6.json'),
+                fetch('assets/vendor/star/constellations.lines.json')
             ]);
             const starsData = await starsRes.json();
             const linesData = await linesRes.json();
@@ -2388,7 +2388,7 @@ function __finishLoading() {
 setTimeout(__finishLoading, 8000);
 
 const loader = new GLTFLoader();
-loader.load('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261104_151843_47d87652-1c40-465c-b0d6-cd94c22a9d3e.glb', (gltf) => {
+loader.load('assets/koi.glb', (gltf) => {
     const model = gltf.scene; let actualMesh = null;
     model.traverse(child => { if (child.isMesh) { child.updateMatrixWorld(true); child.geometry.applyMatrix4(child.matrixWorld); if (!actualMesh) actualMesh = child; } });
     if (!actualMesh) return;

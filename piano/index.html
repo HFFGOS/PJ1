@@ -39,10 +39,10 @@
     <link rel="preload" href="/PJ1/piano/stage/upright/piano.dat?v=8" as="fetch" crossorigin="anonymous" />
     <link rel="preload" href="/PJ1/piano/stage/hand.dat?v=8" as="fetch" crossorigin="anonymous" />
     <style>html,body{background:#050403;margin:0}</style>
-    <script type="module" crossorigin src="/PJ1/piano/assets/index-CW5tcXEi.js"></script>
-    <link rel="modulepreload" crossorigin href="/PJ1/piano/assets/three-core-o5SjQ_xL.js">
-    <link rel="modulepreload" crossorigin href="/PJ1/piano/assets/three-renderer-D3xdABJN.js">
-    <link rel="stylesheet" crossorigin href="/PJ1/piano/assets/index-CGLykZk-.css">
+    <script type="module" crossorigin src="/PJ1/piano/assets/index-n_TCqCkH.js"></script>
+    <link rel="modulepreload" crossorigin href="/PJ1/piano/assets/three-core-BVxgSZ6_.js">
+    <link rel="modulepreload" crossorigin href="/PJ1/piano/assets/three-renderer-BQafcyyx.js">
+    <link rel="stylesheet" crossorigin href="/PJ1/piano/assets/index-C533JFh_.css">
   </head>
   <body>
     <main id="player" class="pending boot">
@@ -220,6 +220,23 @@
           >
             <span class="agent-dot" aria-hidden="true"></span><span>Agent</span>
           </button>
+          <button
+            class="pill"
+            id="lookButton"
+            aria-label="Appearance"
+            title="Waterfall, theme and particles"
+          >
+            <i data-lucide="palette"></i><span>Look</span>
+          </button>
+          <button
+            class="pill"
+            id="thanksButton"
+            aria-label="Thanks and credits"
+            aria-haspopup="dialog"
+            title="Thanks and credits"
+          >
+            <i data-lucide="heart"></i><span>Thanks</span>
+          </button>
           <button class="pill" id="open" aria-label="Open MIDI" title="Open a MIDI file">
             <i data-lucide="upload"></i><span>Open MIDI</span>
           </button>
@@ -249,6 +266,8 @@
           </button>
         </div>
       </header>
+
+      <div id="fingerPanel" class="finger-panel" aria-label="Finger panel" hidden></div>
 
       <div class="transport chrome">
         <div class="timeline">
@@ -463,6 +482,425 @@
         </footer>
       </dialog>
 
+      <dialog id="look" aria-labelledby="lookTitle">
+        <button aria-label="Close" class="close" data-close><i data-lucide="x"></i></button>
+        <h2 id="lookTitle">Appearance</h2>
+        <div class="look-language" role="group" aria-label="Language">
+          <button type="button" data-look-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-look-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <p class="look-lead">
+          Tune the waterfall, note style, landing particles and flow. The piano, hands and
+          lighting stay exactly as they are.
+        </p>
+
+        <section class="look-section">
+          <div class="look-row">
+            <span class="look-row-label">Show waterfall</span>
+            <label class="look-switch" aria-label="Show waterfall">
+              <input id="lookEnabled" type="checkbox" aria-label="Show waterfall" />
+              <span></span>
+            </label>
+          </div>
+          <p class="look-hint">Off returns the original, untouched PATRICK stage.</p>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Render</span>
+          <div class="look-row">
+            <span class="look-row-label">2K render</span>
+            <label class="look-switch" aria-label="2K render">
+              <input id="look2k" type="checkbox" aria-label="2K render" />
+              <span></span>
+            </label>
+          </div>
+          <p class="look-hint">
+            2560 × 1440. Turn off to let performance scaling lower the resolution.
+          </p>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Glass theme</span>
+          <div id="lookThemes" class="swatches" role="radiogroup" aria-label="Glass theme"></div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Note style</span>
+          <div id="lookNoteStyles" class="look-chips" role="radiogroup" aria-label="Note style"></div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Tile Shape</span>
+          <div class="look-row">
+            <label class="look-row-label" for="lookCornerRadius">Corner radius</label>
+            <span class="look-control">
+              <input id="lookCornerRadius" type="range" min="0" max="1" step="0.01" />
+              <output id="lookCornerRadiusValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookInnerSize">Inner size</label>
+            <span class="look-control">
+              <input id="lookInnerSize" type="range" min="0.2" max="1" step="0.01" />
+              <output id="lookInnerSizeValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookEdgeNoise">Edge noise</label>
+            <span class="look-control">
+              <input id="lookEdgeNoise" type="range" min="0" max="1" step="0.01" />
+              <output id="lookEdgeNoiseValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookEdgeDetail">Edge detail</label>
+            <span class="look-control">
+              <input id="lookEdgeDetail" type="range" min="0" max="1" step="0.01" />
+              <output id="lookEdgeDetailValue"></output>
+            </span>
+          </div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Tile Animation</span>
+          <div class="look-row">
+            <span class="look-row-label">Animated</span>
+            <label class="look-switch" aria-label="Animated crystal">
+              <input id="lookAnimated" type="checkbox" aria-label="Animated crystal" />
+              <span></span>
+            </label>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookAnimationSpeed">Speed</label>
+            <span class="look-control">
+              <input id="lookAnimationSpeed" type="range" min="0" max="2.5" step="0.05" />
+              <output id="lookAnimationSpeedValue"></output>
+            </span>
+          </div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Crystal Style</span>
+          <div class="look-row">
+            <label class="look-row-label" for="lookFacets">Facets</label>
+            <span class="look-control">
+              <input id="lookFacets" type="range" min="0" max="1" step="0.01" />
+              <output id="lookFacetsValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookIridescence">Iridescence</label>
+            <span class="look-control">
+              <input id="lookIridescence" type="range" min="0" max="1" step="0.01" />
+              <output id="lookIridescenceValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookSparkle">Sparkle</label>
+            <span class="look-control">
+              <input id="lookSparkle" type="range" min="0" max="1" step="0.01" />
+              <output id="lookSparkleValue"></output>
+            </span>
+          </div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Tile Labels</span>
+          <div class="look-row">
+            <span class="look-row-label">Note names</span>
+            <label class="look-switch" aria-label="Note names">
+              <input id="lookNoteNames" type="checkbox" aria-label="Note names" />
+              <span></span>
+            </label>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookLabelSize">Label size</label>
+            <span class="look-control">
+              <input id="lookLabelSize" type="range" min="0.5" max="2" step="0.05" />
+              <output id="lookLabelSizeValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookLabelColor">Text color</label>
+            <span class="look-control">
+              <input id="lookLabelColor" type="color" aria-label="Note name color" />
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookLabelOutlineColor">Outline color</label>
+            <span class="look-control">
+              <input id="lookLabelOutlineColor" type="color" aria-label="Note name outline color" />
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookLabelOutlineSize">Outline size</label>
+            <span class="look-control">
+              <input id="lookLabelOutlineSize" type="range" min="0" max="8" step="0.25" />
+              <output id="lookLabelOutlineSizeValue"></output>
+            </span>
+          </div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Landing particles</span>
+          <div id="lookDusts" class="look-chips" role="radiogroup" aria-label="Landing particles"></div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookDustDensity">Impact density</label>
+            <span class="look-control">
+              <input id="lookDustDensity" type="range" min="0" max="1" step="0.01" />
+              <output id="lookDustDensityValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookParticleSize">Particle size</label>
+            <span class="look-control">
+              <input id="lookParticleSize" type="range" min="0.4" max="2.5" step="0.05" />
+              <output id="lookParticleSizeValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookParticleSpread">Splash</label>
+            <span class="look-control">
+              <input id="lookParticleSpread" type="range" min="0.3" max="2" step="0.05" />
+              <output id="lookParticleSpreadValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookParticleBrightness">Brightness</label>
+            <span class="look-control">
+              <input id="lookParticleBrightness" type="range" min="0.4" max="2" step="0.05" />
+              <output id="lookParticleBrightnessValue"></output>
+            </span>
+          </div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Key Light</span>
+          <div class="look-row">
+            <span class="look-row-label">Show hands</span>
+            <label class="look-switch" aria-label="Show hands">
+              <input id="lookShowHands" type="checkbox" aria-label="Show hands" />
+              <span></span>
+            </label>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookKeyLight">Key light</label>
+            <span class="look-control">
+              <input id="lookKeyLight" type="range" min="0" max="3" step="0.05" />
+              <output id="lookKeyLightValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookLightBrightness">Light brightness</label>
+            <span class="look-control">
+              <input id="lookLightBrightness" type="range" min="0.1" max="1.5" step="0.05" />
+              <output id="lookLightBrightnessValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookLightRadius">Light radius</label>
+            <span class="look-control">
+              <input id="lookLightRadius" type="range" min="0.25" max="2" step="0.05" />
+              <output id="lookLightRadiusValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookBlockLight">Block light</label>
+            <span class="look-control">
+              <input id="lookBlockLight" type="range" min="0" max="2" step="0.05" />
+              <output id="lookBlockLightValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <span class="look-row-label">Room light</span>
+            <label class="look-switch" aria-label="Room light">
+              <input id="lookRoomLight" type="checkbox" aria-label="Room light" />
+              <span></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Finger display</span>
+          <div class="look-row">
+            <span class="look-row-label">Finger panel</span>
+            <label class="look-switch" aria-label="Finger panel">
+              <input id="lookFingerPanel" type="checkbox" aria-label="Finger panel" />
+              <span></span>
+            </label>
+          </div>
+          <div class="look-row">
+            <span class="look-row-label">Finger labels</span>
+            <label class="look-switch" aria-label="Finger labels">
+              <input id="lookFingerLabels" type="checkbox" aria-label="Finger labels" />
+              <span></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="look-section">
+          <span class="look-eyebrow">Flow</span>
+          <div id="lookFlow" class="look-chips" role="radiogroup" aria-label="Waterfall flow"></div>
+          <div class="look-row look-slope-row">
+            <label class="look-row-label" for="lookSlope">Slope angle</label>
+            <span class="look-control">
+              <input id="lookSlope" type="range" min="0" max="90" step="1" />
+              <output id="lookSlopeValue"></output>
+            </span>
+          </div>
+        </section>
+
+        <section class="look-section look-settings">
+          <span class="look-eyebrow">Presence</span>
+          <div class="look-row">
+            <label class="look-row-label" for="lookOpacity">Glass opacity</label>
+            <span class="look-control">
+              <input id="lookOpacity" type="range" min="0" max="1" step="0.01" />
+              <output id="lookOpacityValue"></output>
+            </span>
+          </div>
+          <div class="look-row">
+            <label class="look-row-label" for="lookGlow">Glow</label>
+            <span class="look-control">
+              <input id="lookGlow" type="range" min="0.4" max="1.8" step="0.05" />
+              <output id="lookGlowValue"></output>
+            </span>
+          </div>
+        </section>
+
+        <div class="look-foot">
+          <button type="button" class="secondary" id="lookReset">Reset</button>
+          <button type="button" class="primary" data-close>Done</button>
+        </div>
+      </dialog>
+
+      <dialog id="thanks" lang="en" dir="ltr" aria-labelledby="thanksTitle">
+        <button aria-label="Close" class="close" data-close data-i18n-aria="close"><i data-lucide="x"></i></button>
+        <h2 id="thanksTitle" data-i18n="title">Thanks</h2>
+        <p class="thanks-lead" data-i18n="lead">
+          PATRICK Piano is built on the work of many people and open projects. Thank you to
+          everyone who shared their work.
+        </p>
+
+        <div class="thanks-lang">
+          <label for="thanksLanguage" data-i18n="language">Language</label>
+          <select id="thanksLanguage" aria-label="Language" data-i18n-aria="language">
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="hi">हिन्दी</option>
+            <option value="es">Español</option>
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+
+        <section class="thanks-group">
+          <h3 class="thanks-group-title" data-i18n="groupEngine">Piano &amp; engine</h3>
+          <p class="thanks-item" data-i18n="itemEngine">
+            <strong>OpenPiano / qiao</strong> — the 3D piano, hands, audio and score engine.
+            This PATRICK edition is a modified version. MIT License.
+            <a href="https://github.com/qiao/openpiano" target="_blank" rel="noreferrer">GitHub</a>
+            ·
+            <a href="https://openpiano.net" target="_blank" rel="noreferrer">openpiano.net</a>
+          </p>
+        </section>
+
+        <section class="thanks-group">
+          <h3 class="thanks-group-title" data-i18n="groupSound">Sound</h3>
+          <p class="thanks-item" data-i18n="itemSound">
+            <strong>Accurate-Salamander Grand Piano V6.3</strong> — Chisato Yamauchi,
+            Hiroharu Narikawa and Jeff Learman, adapted from Alexander Holm's Salamander
+            Grand Piano V3. CC BY 3.0.
+            <a href="licenses/salamander-grand.txt" target="_blank" rel="noreferrer">License</a>
+          </p>
+        </section>
+
+        <section class="thanks-group">
+          <h3 class="thanks-group-title" data-i18n="groupRepertoire">Repertoire</h3>
+          <p class="thanks-item" data-i18n="itemPiano">
+            <strong>Bernd Krueger</strong> — Classical Piano MIDI Page.
+            CC BY-SA 3.0 DE.
+            <a href="licenses/piano-midi.txt" target="_blank" rel="noreferrer">License</a>
+          </p>
+          <p class="thanks-item" data-i18n="itemGenshin">
+            <strong>Genshin Impact pieces</strong> — Radiant Dreams, Dance of Sabzeruz and
+            Song to the Mirrored Moon. User-provided MIDI; music © HOYO-MiX / miHoYo.
+            <a href="music/credits.txt" target="_blank" rel="noreferrer">Credits</a>
+          </p>
+        </section>
+
+        <section class="thanks-group">
+          <h3 class="thanks-group-title" data-i18n="groupHands">Hands</h3>
+          <p class="thanks-item" data-i18n="itemHands">
+            <strong>Dan Ulrich / Blender Studio</strong> — Human Base Meshes v1.4.1.
+            CC0 1.0.
+            <a href="stage/credits.txt" target="_blank" rel="noreferrer">Credits</a>
+          </p>
+        </section>
+
+        <section class="thanks-group">
+          <h3 class="thanks-group-title" data-i18n="groupFonts">Fonts</h3>
+          <p class="thanks-item" data-i18n="itemFonts">
+            <strong>DM Sans</strong> and <strong>Newsreader</strong> — SIL Open Font
+            License 1.1.
+            <a href="licenses/dm-sans.txt" target="_blank" rel="noreferrer">DM Sans</a>
+            ·
+            <a href="licenses/newsreader.txt" target="_blank" rel="noreferrer">Newsreader</a>
+          </p>
+        </section>
+
+        <section class="thanks-group">
+          <h3 class="thanks-group-title" data-i18n="groupInspiration">Inspiration</h3>
+          <p class="thanks-item" data-i18n="itemInspiration">
+            <strong>ChordVis</strong> (alex1504), <strong>Piano VFX</strong> and
+            <strong>Midee</strong> — design, sound and visual inspiration for this waterfall
+            and appearance. No code or assets from Piano VFX or Midee are included.
+            <a href="https://github.com/alex1504/chordvis" target="_blank" rel="noreferrer">ChordVis</a>
+          </p>
+        </section>
+
+        <details class="thanks-legal">
+          <summary data-i18n="legal">License details</summary>
+          <div class="thanks-legal-body">
+            <p data-i18n="legalIntro">Full notices and files for the open-source work and assets used here:</p>
+            <ul data-i18n="legalList">
+              <li>
+                <a href="licenses/openpiano.txt" target="_blank" rel="noreferrer">OpenPiano — MIT License</a>
+                ·
+                <a href="licenses/openpiano-notice.txt" target="_blank" rel="noreferrer">OpenPiano notices</a>
+              </li>
+              <li>
+                <a href="licenses/salamander-grand.txt" target="_blank" rel="noreferrer">Accurate-Salamander Grand Piano — CC BY 3.0</a>
+              </li>
+              <li>
+                <a href="licenses/piano-midi.txt" target="_blank" rel="noreferrer">Classical MIDI — CC BY-SA 3.0 DE</a>
+                ·
+                <a href="music/classics/LICENSES.tsv" target="_blank" rel="noreferrer">per-file ledger</a>
+              </li>
+              <li>
+                <a href="music/credits.txt" target="_blank" rel="noreferrer">Music credits (including Genshin MIDI)</a>
+              </li>
+              <li>
+                <a href="stage/credits.txt" target="_blank" rel="noreferrer">Hand mesh — CC0</a>
+              </li>
+              <li>
+                <a href="licenses/dm-sans.txt" target="_blank" rel="noreferrer">DM Sans — OFL 1.1</a>
+                ·
+                <a href="licenses/newsreader.txt" target="_blank" rel="noreferrer">Newsreader — OFL 1.1</a>
+              </li>
+              <li>
+                <a href="third-party.md" target="_blank" rel="noreferrer">JavaScript third-party notices</a>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="thanks-foot">
+          <span data-i18n="thankYou">Thank you.</span>
+          <button type="button" class="primary" data-close data-i18n="done">Done</button>
+        </div>
+      </dialog>
+
       <dialog id="movie" aria-labelledby="exportTitle">
         <button class="close" data-close aria-label="Close"><i data-lucide="x"></i></button>
         <h2 id="exportTitle">Export video</h2>
@@ -472,6 +910,7 @@
             >Resolution<select id="resolution">
               <option value="1280">720p</option>
               <option value="1920" selected>1080p</option>
+              <option value="2560">1440p</option>
               <option value="3840">4K</option>
             </select></label
           >
